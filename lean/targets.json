@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220410-0EBD-GuPseudoCoarseGrainedTradeoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a finite-state, continuous-time Markov relaxation with a time-independent rate matrix. Index the states by $1,\\ldots,n$. For $i\\ne j$ let $a_{ij}$ be the rate from $j$ to $i$. Define the column generator by $W_{ij}=a_{ij}$ for $i\\ne j$ and $W_{jj}=-\\sum_{i\\ne j}a_{ij}$. Let $u$ be the stationary distribution, $p(t)$ the trajectory, and $\\tau$ the elapsed time, with the conditions below.\n\nFor a nonempty proper subset $\\Omega$ of the states, let\n$$\nx=\\sum_{i\\in\\Omega}p_i(0),\\qquad y=\\sum_{i\\in\\Omega}p_i(\\tau),\\qquad k=-\\operatorname{Tr}(W),\\qquad s=x+\\frac{y-x}{1-e^{-k\\tau}}.\n$$\nThe two-state comparison process matches the aggregate endpoints $(x,1-x)$ and $(y,1-y)$ and uses the same total rate $k$ and elapsed time $\\tau$. Its fitted stationary distribution is $(s,1-s)$. Write $D(v\\|w)=\\sum_i v_i\\log(v_i/w_i)$ with natural logarithms, and $d(z\\|s)=D((z,1-z)\\|(s,1-s))$.\n\nIs it true, for every such relaxation and every such partition with $0<s<1$, that\n$$\nD(p(0)\\|u)-D(p(\\tau)\\|u)\\ \\ge\\ d(x\\|s)-d(y\\|s)?\n$$\nThe left side is the non-adiabatic entropy production in Eq. (7).",
+          "title": "Jie Gu’s pseudo-coarse-grained dissipation–time conjecture (Eq. 13, strictly positive rates)",
+          "value": "The conjecture tests whether the dissipation of an endpoint-matched binary model can bound non-adiabatic entropy production from below using the original total rate and elapsed time."
+        },
+        "zh": {
+          "statement": "考虑有限状态、连续时间且转移速率不随时间变化的马尔可夫弛豫。设状态编号为 $1,\\ldots,n$。当 $i\\ne j$ 时，$a_{ij}$ 表示从 $j$ 到 $i$ 的转移速率。采用列生成矩阵约定，当 $i\\ne j$ 时 $W_{ij}=a_{ij}$，且 $W_{jj}=-\\sum_{i\\ne j}a_{ij}$。设 $u$ 为稳态分布，$p(t)$ 为演化轨迹，$\\tau$ 为演化时长，满足下列假设。\n\n对状态集的任意非空真子集 $\\Omega$，记\n$$\nx=\\sum_{i\\in\\Omega}p_i(0),\\qquad y=\\sum_{i\\in\\Omega}p_i(\\tau),\\qquad k=-\\operatorname{Tr}(W),\\qquad s=x+\\frac{y-x}{1-e^{-k\\tau}}.\n$$\n用于比较的二态过程匹配聚合后的初末分布 $(x,1-x)$ 与 $(y,1-y)$，并沿用原过程的总速率 $k$ 和时长 $\\tau$。其拟合稳态分布为 $(s,1-s)$。定义相对熵 $D(v\\|w)=\\sum_i v_i\\log(v_i/w_i)$，其中对数取自然底数，并记 $d(z\\|s)=D((z,1-z)\\|(s,1-s))$。\n\n是否对每个这样的弛豫过程与每个满足 $0<s<1$ 的划分，都有\n$$\nD(p(0)\\|u)-D(p(\\tau)\\|u)\\ \\ge\\ d(x\\|s)-d(y\\|s)?\n$$\n左侧是式 (7) 中的非绝热熵产生。",
+          "title": "Jie Gu 的伪粗粒化耗散－时间权衡猜想（式 (13)，严格正速率情形）",
+          "value": "该猜想检验能否仅用原过程的总速率、时长和聚合端点，通过匹配的二态过程给出非绝热熵产生的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jie Gu"
+        ],
+        "locator": "arXiv:2304.08752v2, p. 3, “Trade-off between dissipation and time,” Eq. (13) and the right-column paragraph defining the binary comparison. See p. 2, Eqs. (5)–(8), for the generator, total rate, entropy production, and binary fit.",
+        "path": "README.md",
+        "prior_credit": "Jie Gu proposed Eq. (13) and supplied numerical evidence in Fig. 1(b) and the supplement. The fixed TrureTuring declaration result supplies a three-state refutation with positive off-diagonal rates, positive endpoints and an interior fitted binary steady state.",
+        "revision": "4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
+        "sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96"
+      },
+      "state": "preparing",
+      "target_digest": "003d02799894a00ddfe70f9e05b9f60dfbddfe6f189fb9034d7240506bede412"
+    }
+  }
 }
