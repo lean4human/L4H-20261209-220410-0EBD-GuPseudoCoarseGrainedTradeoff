@@ -24,6 +24,30 @@
           "value": "该猜想检验能否仅用原过程的总速率、时长和聚合端点，通过匹配的二态过程给出非绝热熵产生的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At least two states are forced by both blocks being nonempty. Strict positivity excludes zero rates, zero endpoint entries, zero elapsed time and boundary binary equilibria. Zero column sums preserve total mass; k>0 makes the binary-fit denominator positive.",
+        "correspondence": {
+          "conclusion": "The full non-adiabatic entropy drop is at least the fitted binary entropy drop for every such tuple. Lean places the smaller expression on the left of ≤. This is a positive proposition whose negation is the registered upstream result.",
+          "correspondence": "The endpoint KL drop is Eq. (7). The same expression on binary endpoints with the Eq. (8) fitted steady state is the right side of Eq. (13). The frozen definitions and antecedents agree with the restricted claim in the archive and fixed upstream source.",
+          "definitions": "Eqs. (5)–(8) and p. 3 right column define the column generator, total rate as minus its trace, KL with natural logarithms, binary endpoints and the fitted binary reference. Target.lean implements each of these directly.",
+          "hypotheses": "Every rate off the diagonal and every coordinate of u and both endpoints is positive. The stationary and initial vectors are normalized, Wu=0, the global real derivative equals Wp, τ is positive, both blocks are nonempty, and the computed s is interior.",
+          "reviewer": "site-review-Eyu5zBSnW0GASVJ8hVYI3-9cgGn85X8UHy8Pp0GYer4",
+          "scope": "The title and assumptions explicitly restrict the conjecture to positive rates and endpoints, with interior binary equilibrium. The separate Eq. (11) and half-time conjecture, as well as saturation and comparison questions, retain their own source locations.",
+          "source_statement": "Gu’s arXiv:2304.08752v2, p. 3 Eq. (13) asserts the non-adiabatic entropy production is at least each endpoint-matched binary entropy production. The frozen manuscript registers an explicit strictly positive-rate and endpoint restriction of that conjecture."
+        },
+        "dependencies": "Target.lean imports Mathlib for real analysis, finite sums, matrices, derivatives, exponential and logarithm. The separate Solution.lean pins TrureTuring and invokes the fixed result of PseudoCoarseGrainedTradeoffRefutation. Server-side elaboration and CI follow the review.",
+        "domains": "Finite real-valued vectors on Fin n, an arbitrary real-valued time parameter, a real curve, and a Finset partition of the states. The two-state divergence is a finite sum on Fin 2.",
+        "evidence": {
+          "audit_sha256": "3f8e17abb5f4ebe43c398ad95d6254237e82a1d6395c2abb29f7ce45e3c9c900",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dac8f85b7489dd115824e0dc54dc2e513d3567939dd648839b59d84fdaa5790d"
+        },
+        "nonvacuity": "The fixed dossier records an admissible positive cyclic three-state witness, with uniform stationary distribution, positive normalized endpoint masses and 0<s<1. Its trajectory is also argued positive and normalized at every nonnegative time in the archive.",
+        "preparer": "site-publication-4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
+        "reviewer": "site-review-Eyu5zBSnW0GASVJ8hVYI3-9cgGn85X8UHy8Pp0GYer4",
+        "source_sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96",
+        "target_digest": "003d02799894a00ddfe70f9e05b9f60dfbddfe6f189fb9034d7240506bede412"
+      },
       "source": {
         "authors": [
           "Jie Gu"
@@ -34,7 +58,7 @@
         "revision": "4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
         "sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "003d02799894a00ddfe70f9e05b9f60dfbddfe6f189fb9034d7240506bede412"
     }
   }

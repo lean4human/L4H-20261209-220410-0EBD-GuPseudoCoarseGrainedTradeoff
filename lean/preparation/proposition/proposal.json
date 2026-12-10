@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a finite-state, continuous-time Markov relaxation with a time-independent rate matrix. Index the states by $1,\\ldots,n$. For $i\\ne j$ let $a_{ij}$ be the rate from $j$ to $i$. Define the column generator by $W_{ij}=a_{ij}$ for $i\\ne j$ and $W_{jj}=-\\sum_{i\\ne j}a_{ij}$.",
+      "id": "finite-column-generator",
+      "lean_fragment": "  fun i j => if i = j then -(∑ k, if k = j then 0 else a k j) else a i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of states $n$ is finite. All off-diagonal rates $a_{ij}$ are strictly positive.",
+      "id": "positive-rates",
+      "lean_fragment": "    (∀ i j, i ≠ j → 0 < a i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vector $u$ has strictly positive entries, $\\sum_i u_i=1$, and $Wu=0$.",
+      "id": "stationarity",
+      "lean_fragment": "    (∀ i, 0 < u i) → (∑ i, u i) = 1 → (guTradeoffGenerator a).mulVec u = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real vector-valued curve $p$ satisfies $p'(t)=Wp(t)$ at every real $t$. Assume $\\tau>0$, that all entries of $p(0)$ and $p(\\tau)$ are strictly positive, and that $\\sum_i p_i(0)=1$.",
+      "id": "trajectory-and-endpoints",
+      "lean_fragment": "    (∀ t, HasDerivAt p ((guTradeoffGenerator a).mulVec (p t)) t) → 0 < τ →\n    (∀ i, 0 < p 0 i) → (∑ i, p 0 i) = 1 → (∀ i, 0 < p τ i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $\\Omega$ and its complement are nonempty.",
+      "id": "partition",
+      "lean_fragment": "    ω.Nonempty → ωᶜ.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty proper subset $\\Omega$ of the states, let\n$$\nx=\\sum_{i\\in\\Omega}p_i(0),\\qquad y=\\sum_{i\\in\\Omega}p_i(\\tau),\\qquad k=-\\operatorname{Tr}(W),\\qquad s=x+\\frac{y-x}{1-e^{-k\\tau}}.\n$$",
+      "id": "aggregate-endpoints-and-total-rate",
+      "lean_fragment": "    let x := ∑ i ∈ ω, p 0 i\n    let y := ∑ i ∈ ω, p τ i\n    let k := -(guTradeoffGenerator a).trace\n    let s := guTradeoffBinarySteadyState x y k τ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-state comparison process matches the aggregate endpoints $(x,1-x)$ and $(y,1-y)$ and uses the same total rate $k$ and elapsed time $\\tau$. Its fitted stationary distribution is $(s,1-s)$.",
+      "id": "binary-fit",
+      "lean_fragment": "  x + (y - x) / (1 - Real.exp (-(k * τ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The comparison is required when the fitted mass $s$ satisfies $0<s<1$. Detailed balance is not assumed.",
+      "id": "interior-fit-and-balance-scope",
+      "lean_fragment": "    0 < s → s < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(v\\|w)=\\sum_i v_i\\log(v_i/w_i)$ with natural logarithms, and $d(z\\|s)=D((z,1-z)\\|(s,1-s))$.",
+      "id": "relative-entropy",
+      "lean_fragment": "  ∑ i, a i * Real.log (a i / b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true, for every such relaxation and every such partition with $0<s<1$, that\n$$\nD(p(0)\\|u)-D(p(\\tau)\\|u)\\ \\ge\\ d(x\\|s)-d(y\\|s)?\n$$\nThe left side is the non-adiabatic entropy production in Eq. (7).",
+      "id": "nonadiabatic-tradeoff",
+      "lean_fragment": "    guTradeoffKLDivergence ![x, 1 - x] ![s, 1 - s] -\n        guTradeoffKLDivergence ![y, 1 - y] ![s, 1 - s] ≤\n      guTradeoffKLDivergence (p 0) u - guTradeoffKLDivergence (p τ) u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
+  "reading": {
+    "en": {
+      "contribution": "The registered universal proposition formalizes the strictly positive-rate, positive-endpoint case of Eq. (13), with the exact endpoint-matched binary steady state and a finite, column-oriented generator. The fixed upstream result refutes that proposition by a three-state instance.",
+      "credit": "Jie Gu proposed Eq. (13) in arXiv:2304.08752v2 (2023), with numerical evidence in Fig. 1(b) and the supplement. TrureTuring supplies the formal negation at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 in PseudoCoarseGrainedTradeoffRefutation.result.",
+      "motivation": "Gu asks whether a binary relaxation fitted to aggregate endpoints can give a lower bound on non-adiabatic entropy production using only the original total transition rate and elapsed time. Eq. (13) compares the original process with each two-block partition.",
+      "statement": "Consider a finite-state, continuous-time Markov relaxation with a time-independent rate matrix. Index the states by $1,\\ldots,n$. For $i\\ne j$ let $a_{ij}$ be the rate from $j$ to $i$. Define the column generator by $W_{ij}=a_{ij}$ for $i\\ne j$ and $W_{jj}=-\\sum_{i\\ne j}a_{ij}$. Let $u$ be the stationary distribution, $p(t)$ the trajectory, and $\\tau$ the elapsed time, with the conditions below.\n\nFor a nonempty proper subset $\\Omega$ of the states, let\n$$\nx=\\sum_{i\\in\\Omega}p_i(0),\\qquad y=\\sum_{i\\in\\Omega}p_i(\\tau),\\qquad k=-\\operatorname{Tr}(W),\\qquad s=x+\\frac{y-x}{1-e^{-k\\tau}}.\n$$\nThe two-state comparison process matches the aggregate endpoints $(x,1-x)$ and $(y,1-y)$ and uses the same total rate $k$ and elapsed time $\\tau$. Its fitted stationary distribution is $(s,1-s)$. Write $D(v\\|w)=\\sum_i v_i\\log(v_i/w_i)$ with natural logarithms, and $d(z\\|s)=D((z,1-z)\\|(s,1-s))$.\n\nIs it true, for every such relaxation and every such partition with $0<s<1$, that\n$$\nD(p(0)\\|u)-D(p(\\tau)\\|u)\\ \\ge\\ d(x\\|s)-d(y\\|s)?\n$$\nThe left side is the non-adiabatic entropy production in Eq. (7).",
+      "title": "Jie Gu’s pseudo-coarse-grained dissipation–time conjecture (Eq. 13, strictly positive rates)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化式 (13) 的严格正速率、正端点以及内部拟合稳态情形，精确表达列生成矩阵与二态拟合。固定上游声明通过三态实例否证该全称命题。",
+      "credit": "Jie Gu 于 2023 年在 arXiv:2304.08752v2 提出式 (13)，图 1(b) 与补充材料提供数值证据。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 PseudoCoarseGrainedTradeoffRefutation.result 给出形式化否证。",
+      "motivation": "Gu 问能否仅用原过程总转移速率、时长以及聚合初末分布所拟合的二态弛豫过程，给出非绝热熵产生的下界。式 (13) 要求对每个二块划分成立。",
+      "statement": "考虑有限状态、连续时间且转移速率不随时间变化的马尔可夫弛豫。设状态编号为 $1,\\ldots,n$。当 $i\\ne j$ 时，$a_{ij}$ 表示从 $j$ 到 $i$ 的转移速率。采用列生成矩阵约定，当 $i\\ne j$ 时 $W_{ij}=a_{ij}$，且 $W_{jj}=-\\sum_{i\\ne j}a_{ij}$。设 $u$ 为稳态分布，$p(t)$ 为演化轨迹，$\\tau$ 为演化时长，满足下列假设。\n\n对状态集的任意非空真子集 $\\Omega$，记\n$$\nx=\\sum_{i\\in\\Omega}p_i(0),\\qquad y=\\sum_{i\\in\\Omega}p_i(\\tau),\\qquad k=-\\operatorname{Tr}(W),\\qquad s=x+\\frac{y-x}{1-e^{-k\\tau}}.\n$$\n用于比较的二态过程匹配聚合后的初末分布 $(x,1-x)$ 与 $(y,1-y)$，并沿用原过程的总速率 $k$ 和时长 $\\tau$。其拟合稳态分布为 $(s,1-s)$。定义相对熵 $D(v\\|w)=\\sum_i v_i\\log(v_i/w_i)$，其中对数取自然底数，并记 $d(z\\|s)=D((z,1-z)\\|(s,1-s))$。\n\n是否对每个这样的弛豫过程与每个满足 $0<s<1$ 的划分，都有\n$$\nD(p(0)\\|u)-D(p(\\tau)\\|u)\\ \\ge\\ d(x\\|s)-d(y\\|s)?\n$$\n左侧是式 (7) 中的非绝热熵产生。",
+      "title": "Jie Gu 的伪粗粒化耗散－时间权衡猜想（式 (13)，严格正速率情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220410-0EBD-GuPseudoCoarseGrainedTradeoff",
+  "review_scope": {
+    "boundary_cases": "At least two states are forced by both blocks being nonempty. Strict positivity excludes zero rates, zero endpoint entries, zero elapsed time and boundary binary equilibria. Zero column sums preserve total mass; k>0 makes the binary-fit denominator positive.",
+    "correspondence": {
+      "conclusion": "The full non-adiabatic entropy drop is at least the fitted binary entropy drop for every such tuple. Lean places the smaller expression on the left of ≤. This is a positive proposition whose negation is the registered upstream result.",
+      "correspondence": "The endpoint KL drop is Eq. (7). The same expression on binary endpoints with the Eq. (8) fitted steady state is the right side of Eq. (13). The frozen definitions and antecedents agree with the restricted claim in the archive and fixed upstream source.",
+      "definitions": "Eqs. (5)–(8) and p. 3 right column define the column generator, total rate as minus its trace, KL with natural logarithms, binary endpoints and the fitted binary reference. Target.lean implements each of these directly.",
+      "hypotheses": "Every rate off the diagonal and every coordinate of u and both endpoints is positive. The stationary and initial vectors are normalized, Wu=0, the global real derivative equals Wp, τ is positive, both blocks are nonempty, and the computed s is interior.",
+      "reviewer": "site-review-Eyu5zBSnW0GASVJ8hVYI3-9cgGn85X8UHy8Pp0GYer4",
+      "scope": "The title and assumptions explicitly restrict the conjecture to positive rates and endpoints, with interior binary equilibrium. The separate Eq. (11) and half-time conjecture, as well as saturation and comparison questions, retain their own source locations.",
+      "source_statement": "Gu’s arXiv:2304.08752v2, p. 3 Eq. (13) asserts the non-adiabatic entropy production is at least each endpoint-matched binary entropy production. The frozen manuscript registers an explicit strictly positive-rate and endpoint restriction of that conjecture."
+    },
+    "dependencies": "Target.lean imports Mathlib for real analysis, finite sums, matrices, derivatives, exponential and logarithm. The separate Solution.lean pins TrureTuring and invokes the fixed result of PseudoCoarseGrainedTradeoffRefutation. Server-side elaboration and CI follow the review.",
+    "domains": "Finite real-valued vectors on Fin n, an arbitrary real-valued time parameter, a real curve, and a Finset partition of the states. The two-state divergence is a finite sum on Fin 2.",
+    "nonvacuity": "The fixed dossier records an admissible positive cyclic three-state witness, with uniform stationary distribution, positive normalized endpoint masses and 0<s<1. Its trajectory is also argued positive and normalized at every nonnegative time in the archive.",
+    "preparer": "site-publication-4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
+    "reviewer": "site-review-Eyu5zBSnW0GASVJ8hVYI3-9cgGn85X8UHy8Pp0GYer4",
+    "source_sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96",
+    "target_digest": "003d02799894a00ddfe70f9e05b9f60dfbddfe6f189fb9034d7240506bede412"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jie Gu"
+    ],
+    "locator": "arXiv:2304.08752v2, p. 3, “Trade-off between dissipation and time,” Eq. (13) and the right-column paragraph defining the binary comparison. See p. 2, Eqs. (5)–(8), for the generator, total rate, entropy production, and binary fit.",
+    "path": "README.md",
+    "prior_credit": "Jie Gu proposed Eq. (13) and supplied numerical evidence in Fig. 1(b) and the supplement. The fixed TrureTuring declaration result supplies a three-state refutation with positive off-diagonal rates, positive endpoints and an interior fitted binary steady state.",
+    "revision": "4c25ba26ceb06ac2e1ece0cbf4b4c241e2db2068",
+    "sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96"
+  },
+  "source_digest": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96",
+  "sources": {
+    "README.md": {
+      "sha256": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The generator uses destination-row, source-column indices. -/\nprivate noncomputable def guTradeoffGenerator {N : ℕ} (a : Fin N → Fin N → ℝ) :\n    Matrix (Fin N) (Fin N) ℝ :=\n  fun i j => if i = j then -(∑ k, if k = j then 0 else a k j) else a i j\n\n/-- Relative entropy on a finite state space, using natural logarithms. -/\nprivate noncomputable def guTradeoffKLDivergence {ι : Type*} [Fintype ι]\n    (a b : ι → ℝ) : ℝ :=\n  ∑ i, a i * Real.log (a i / b i)\n\n/-- The first stationary mass of the endpoint-matched binary process. -/\nprivate noncomputable def guTradeoffBinarySteadyState (x y k τ : ℝ) : ℝ :=\n  x + (y - x) / (1 - Real.exp (-(k * τ)))\n\n/-- Gu (arXiv:2304.08752v2, Eq. (13)), with strictly positive rates and endpoints\nand an interior fitted binary steady state. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a : Fin n → Fin n → ℝ) (u : Fin n → ℝ)\n    (p : ℝ → Fin n → ℝ) (τ : ℝ) (ω : Finset (Fin n)),\n    (∀ i j, i ≠ j → 0 < a i j) →\n    (∀ i, 0 < u i) → (∑ i, u i) = 1 → (guTradeoffGenerator a).mulVec u = 0 →\n    (∀ t, HasDerivAt p ((guTradeoffGenerator a).mulVec (p t)) t) → 0 < τ →\n    (∀ i, 0 < p 0 i) → (∑ i, p 0 i) = 1 → (∀ i, 0 < p τ i) →\n    ω.Nonempty → ωᶜ.Nonempty →\n    let x := ∑ i ∈ ω, p 0 i\n    let y := ∑ i ∈ ω, p τ i\n    let k := -(guTradeoffGenerator a).trace\n    let s := guTradeoffBinarySteadyState x y k τ\n    0 < s → s < 1 →\n    guTradeoffKLDivergence ![x, 1 - x] ![s, 1 - s] -\n        guTradeoffKLDivergence ![y, 1 - y] ![s, 1 - s] ≤\n      guTradeoffKLDivergence (p 0) u - guTradeoffKLDivergence (p τ) u\n",
+    "state": "preparing",
+    "target_digest": "003d02799894a00ddfe70f9e05b9f60dfbddfe6f189fb9034d7240506bede412"
+  },
+  "target_id": "proposition"
+}

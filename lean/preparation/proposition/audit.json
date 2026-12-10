@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two nonempty partition blocks force at least two states. For smaller n the hypotheses cannot all hold.",
+      "clause": "finite-column-generator",
+      "conclusion": "The matrix definition gives zero column sums and the destination-row convention in the master equation.",
+      "definitions": "The diagonal is the negative sum of other entries in the same source column. Every off-diagonal entry uses a i j for transition j to i.",
+      "dependencies": "Mathlib finite matrices and finite sums express the generator, and the target forms it directly from a.",
+      "hypotheses": "For distinct indices a i j must be positive, as the separately stated rates condition requires. The diagonal of a remains unused.",
+      "nonvacuity": "The registered upstream three-state rate array has positive entries off the diagonal and satisfies this column convention.",
+      "quantifiers": "The target universally quantifies n : ℕ and a : Fin n → Fin n → ℝ. Fin n indexes precisely n states, with a shared shift from one-based paper indexing.",
+      "scope_and_credit": "Gu defines transition orientation and diagonal entries in p. 2 Eq. (5). The positive-rate restriction is explicit in the registered reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero off-diagonal rates fall outside this registered restriction. The generator diagonal is fixed by column conservation.",
+      "clause": "positive-rates",
+      "conclusion": "The proposition concerns all admissible generators with every off-diagonal rate strictly positive.",
+      "definitions": "The rate array is indexed by destination first and source second, with the diagonal overwritten by the generator.",
+      "dependencies": "The finite generator definition and ω and ωᶜ nonemptiness provide the positive total rate.",
+      "hypotheses": "The strict inequality 0 < a i j excludes zero rates and restricts the source’s finite Markov setting explicitly.",
+      "nonvacuity": "The archived three-state witness has rates 1 and 1/100 on distinct pairs, so the restricted family has members.",
+      "quantifiers": "The universal condition holds for each ordered pair of distinct states in the finite set.",
+      "scope_and_credit": "The scope is the marked restricted version of Gu Eq. (13), also exemplified by positive rates in Fig. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Steady states with zero coordinate are excluded by this restriction and all denominator coordinates used in D are positive.",
+      "clause": "stationarity",
+      "conclusion": "The u in the full entropy drops is the same fixed positive stationary distribution of the original process.",
+      "definitions": "The stationary distribution is a normalized vector u with generator multiplication equal to the zero vector.",
+      "dependencies": "Stationarity is expressed via Mathlib Matrix.mulVec without any additional balance condition.",
+      "hypotheses": "Each u i is positive, the finite sum of coordinates is one, and the explicit matrix equation is imposed.",
+      "nonvacuity": "The fixed witness has uniform stationary mass 1/3 on its three states and verifies W u = 0.",
+      "quantifiers": "Every coordinate of the quantified stationary vector u is covered by the positivity hypothesis.",
+      "scope_and_credit": "Gu states stationarity next to Eqs. (6)–(7) and explicitly allows failure of detailed balance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The registered domain excludes τ = 0 and zero endpoint coordinates. Zero column sums preserve the initial total mass of the trajectory.",
+      "clause": "trajectory-and-endpoints",
+      "conclusion": "The endpoint entropy expressions use the real trajectory at exactly zero and τ, as in the source’s initial and final states.",
+      "definitions": "HasDerivAt gives the vector derivative equal to W mulVec (p t). The two endpoints are p 0 and p τ.",
+      "dependencies": "The derivative condition and the zero column-sum generator preserve normalization, and the positive-rate Markov evolution supplies the probability path for nonnegative time.",
+      "hypotheses": "The derivative, positive elapsed time, strict positivity at each endpoint and initial normalization appear as explicit antecedents.",
+      "nonvacuity": "The archive records a global differentiable rotating-mode trajectory with positive normalized coordinates for all nonnegative times, including the two endpoints.",
+      "quantifiers": "The real curve p is universally quantified, with a derivative condition at each real t, and an arbitrary positive elapsed time τ.",
+      "scope_and_credit": "Paper p. 2 Eq. (5) gives the master equation. The global real derivative and positive endpoints specify the registered restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty block and full-state block are excluded, so normalized positive endpoints yield aggregate masses strictly between zero and one.",
+      "clause": "partition",
+      "conclusion": "Using every nonempty proper subset covers the source’s unordered two-block partitions because exchanging blocks preserves the binary KL values.",
+      "definitions": "The complement is the complement inside Fin n. The corresponding binary distributions have mass in ω and its complement.",
+      "dependencies": "The finite state space and initial normalization determine block masses. Final normalization follows from the column generator and dynamics.",
+      "hypotheses": "The target requires exactly the two nonempty blocks stipulated by the frozen prose.",
+      "nonvacuity": "For the registered three-state witness, ω = {0} and the other two states form the nonempty complement.",
+      "quantifiers": "For every finite subset ω of Fin n the inequality is required whenever both partition blocks are nonempty.",
+      "scope_and_credit": "The right column of paper p. 3 defines pseudo-coarse-graining by partitioning N states into two nonempty sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly positive off-diagonal rates and at least two states imply k > 0. With τ > 0 the exponential denominator is positive.",
+      "clause": "aggregate-endpoints-and-total-rate",
+      "conclusion": "The comparison uses those aggregate endpoints and the very same total rate and elapsed time of the original process.",
+      "definitions": "The two sums are over ω at the initial and final times. The scalar total rate k is exactly the negative matrix trace.",
+      "dependencies": "The finite sums and trace depend directly on the column generator. The binary steady-state helper implements the local exponential formula.",
+      "hypotheses": "Both nonempty blocks, positive endpoint coordinates and normalized total mass realize the binary endpoint pairs.",
+      "nonvacuity": "The dossier gives the three-state witness with x = 1/2, y = (2-r)/6 and total rate 303/100.",
+      "quantifiers": "Each choice of the universally quantified process and partition determines x, y, k and s uniquely by these definitions.",
+      "scope_and_credit": "Paper p. 2 Eq. (6), p. 3 right column after Eq. (13), and supplement Eq. (S5) specify these quantities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis 0 < s < 1 excludes degenerate binary rates and makes both binary reference masses positive.",
+      "clause": "binary-fit",
+      "conclusion": "The binary reference distribution is the fitted pair (s, 1-s) for both endpoint divergence terms.",
+      "definitions": "The first stationary mass s solves y = s + (x-s) exp(-kτ), exactly the frozen expression.",
+      "dependencies": "The helper uses Mathlib Real.exp, and the binary KL calls use the same s in both terms.",
+      "hypotheses": "The denominator is nonzero because k and τ are positive under the other hypotheses. The interior fit is explicitly required.",
+      "nonvacuity": "The fixed witness has s = (2-3r)/(6(1-r)) with 0 < r < 1/4, so its fitted stationary mass is interior.",
+      "quantifiers": "The binary fit is computed from each process and partition, without introducing a separate freely quantified binary stationary state.",
+      "scope_and_credit": "The binary formula is Gu p. 2 Eq. (8), restated in the supplemental Eq. (S5), and used in p. 3 Eq. (13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 0 or s = 1 one binary rate vanishes, and these cases are excluded as in the discussion after Eq. (8).",
+      "clause": "interior-fit-and-balance-scope",
+      "conclusion": "The registered implication asserts the entropy comparison only for these physically admissible binary fits.",
+      "definitions": "The interval bounds apply to the computed first binary stationary mass s, not to a separately chosen reference.",
+      "dependencies": "The target depends on the binary fit and strict real order, with no assumption requiring equality of opposite stationary fluxes.",
+      "hypotheses": "The two strict inequalities are explicit premises. The preceding normalized stationary equation permits dynamics without detailed balance.",
+      "nonvacuity": "The fixed positive cyclic three-state witness has interior s, uniform stationary mass and unequal opposite rates.",
+      "quantifiers": "Every data tuple and partition with 0 < s and s < 1 satisfies this restriction on the fitted mass.",
+      "scope_and_credit": "The source p. 2 after Eq. (8) requires an interior binary mass and p. 2 explicitly omits detailed balance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All logarithm arguments in the asserted comparison are positive, so totalized real logarithm conventions do not change the intended values.",
+      "clause": "relative-entropy",
+      "conclusion": "The two-state expression uses the same divergence helper applied to the pairs (z, 1-z) and (s, 1-s).",
+      "definitions": "The finite sum weights the natural logarithm of the coordinatewise ratio a i / b i by the first argument a i.",
+      "dependencies": "Mathlib Real.log uses the natural logarithm, and vector notation constructs the two-component arguments.",
+      "hypotheses": "The full distribution coordinates are positive at both endpoints and u is positive. Nonempty blocks and the interior reference yield positive binary coordinates.",
+      "nonvacuity": "A positive initial endpoint and the strictly positive stationary distribution give meaningful finite KL values, as verified in the fixed witness.",
+      "quantifiers": "The helper is defined on every finite index type and is used on both Fin n and the two-state Fin 2 vectors.",
+      "scope_and_credit": "Paper p. 2 Eq. (7) and its following definition specify the 1-Rényi divergence as this finite natural-log sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by the non-strict relation. All relevant endpoint and reference entries are positive on the restricted domain.",
+      "clause": "nonadiabatic-tradeoff",
+      "conclusion": "Lean writes binary drop ≤ full drop, exactly equivalent to full drop ≥ binary drop in the frozen bilingual question and Eq. (13).",
+      "definitions": "The right side in Lean equals the original entropy drop in paper Eq. (7), while its left side equals the fitted binary entropy drop.",
+      "dependencies": "The inequality uses the two earlier helper definitions for KL and s plus the generator trace and aggregate sums.",
+      "hypotheses": "Every hypothesis on rates, stationarity, dynamics, time, endpoints, partition and s has been stated before this comparison.",
+      "nonvacuity": "The fixed result instantiates the antecedents using a three-state witness and proves the strict reverse of this comparison.",
+      "quantifiers": "The outer universal quantifiers and antecedents require the bound for each admissible relaxation and each nonempty proper partition.",
+      "scope_and_credit": "Gu proposed the inequality for non-adiabatic entropy production in Eq. (13). TrureTuring proves the negation of the restricted universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dac8f85b7489dd115824e0dc54dc2e513d3567939dd648839b59d84fdaa5790d",
+  "repository": "lean4human/L4H-20261209-220410-0EBD-GuPseudoCoarseGrainedTradeoff",
+  "reviewer_operation": "site-review-Eyu5zBSnW0GASVJ8hVYI3-9cgGn85X8UHy8Pp0GYer4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen README passages and Target.lean fragments jointly cover the finite-state domain, column generator, strict off-diagonal rates, stationary distribution, master equation, endpoint assumptions, nontrivial partition, aggregate endpoints, total rate, binary fit, interior restriction, natural-log relative entropy, and the universal comparison direction. Paper p. 2 Eqs. (5)–(8), p. 3 Eq. (13) and its right-column definitions, and supplemental Eq. (S5) support this restricted reading. The two language versions use the same definitions and quantifiers. The frozen target is the positive conjecture and the archive registers a separate formal negation.",
+  "source_digest": "2eb29384c8844efe20e11bb6206edeed3cf98d49e902adc877bdad3a825bce96",
+  "target_id": "proposition"
+}
